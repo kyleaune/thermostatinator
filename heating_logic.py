@@ -1,23 +1,61 @@
-def choose_profile(outdoor_temp, current_mode):
 
-    if outdoor_temp <= 36:
+# thermostatinator - heating decision engine
+
+# Outdoor temperature thresholds (Fahrenheit)
+COLD_THRESHOLD = 35
+NORMAL_THRESHOLD = 37
+
+# Ecobee comfort profile mapping
+COMFORT_PROFILES = {
+    "home": {
+        "normal": "Home",
+        "cold": "Home Cold",
+    },
+    "away": {
+        "normal": "Away",
+        "cold": "Away Cold",
+    },
+    "sleep": {
+        "normal": "Sleep",
+        "cold": "Sleep Cold",
+    },
+}
+
+
+def choose_temperature_mode(outdoor_temp, previous_mode):
+    """
+    Select normal or cold based on outdoor temperature.
+
+    At or below 35°F: cold
+    At or above 37°F: normal
+    Between thresholds: retain previous mode
+    """
+
+    if outdoor_temp is None:
+        return previous_mode
+
+    if outdoor_temp <= COLD_THRESHOLD:
         return "cold"
 
-    elif outdoor_temp >= 37:
+    if outdoor_temp >= NORMAL_THRESHOLD:
         return "normal"
 
-    else:
-        return current_mode
+    return previous_mode
 
 
-# Test the logic
-temperatures = [40, 37, 36, 35, 37, 38]
+def choose_comfort_profile(outdoor_temp, scheduled_mode, previous_mode):
+    """
+    Return the appropriate Ecobee comfort profile.
+    """
 
-previous_profile = "normal"
+    scheduled_mode = scheduled_mode.lower()
 
-for temp in temperatures:
-    selected = choose_profile(temp, previous_profile)
+    if scheduled_mode not in COMFORT_PROFILES:
+        raise ValueError(f"Unknown scheduled mode: {scheduled_mode}")
 
-    print(f"Outdoor: {temp}°F | Profile: {selected}")
+    temperature_mode = choose_temperature_mode(
+        outdoor_temp,
+        previous_mode
+    )
 
-    previous_profile = selected
+    return COMFORT_PROFILES[scheduled_mode][temperature_mode]
