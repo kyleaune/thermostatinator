@@ -1,33 +1,51 @@
 
-from heating_logic import choose_temperature_mode
+from heating_logic import choose_temperature_mode, COMFORT_PROFILES
 
-# Simulated outdoor temperatures throughout the day
-daily_temperatures = [
-    (6, 30),
-    (8, 33),
-    (10, 36),
-    (12, 38),
-    (14, 40),
-    (16, 36),
-    (18, 34),
-    (20, 32),
+
+def simulate_schedule(name, conditions):
+    current_temperature_mode = "normal"
+
+    print(f"\n{name}")
+    print("=" * 70)
+    print(
+        f"{'Time':<10}"
+        f"{'Outdoor':<12}"
+        f"{'Scheduled':<12}"
+        f"{'Temp Mode':<12}"
+        f"{'Ecobee Profile'}"
+    )
+    print("-" * 70)
+
+    for time, outdoor_temp, scheduled_mode in conditions:
+        current_temperature_mode = choose_temperature_mode(
+            outdoor_temp,
+            current_temperature_mode
+        )
+
+        selected_profile = COMFORT_PROFILES[scheduled_mode][
+            current_temperature_mode
+        ]
+
+        print(
+            f"{time:<10}"
+            f"{outdoor_temp:<12}"
+            f"{scheduled_mode:<12}"
+            f"{current_temperature_mode:<12}"
+            f"{selected_profile}"
+        )
+
+
+weekday = [
+    ("5:30 AM", 30, "home"),
+    ("8:00 AM", 34, "away"),
+    ("4:30 PM", 38, "home"),
+    ("9:00 PM", 36, "sleep"),
 ]
 
-# Start with the normal profile
-current_mode = "normal"
+weekend = [
+    ("7:00 AM", 34, "home"),
+    ("10:00 PM", 36, "sleep"),
+]
 
-print("\nTHERMOSTATINATOR - DAILY SIMULATION")
-print("-----------------------------------")
-
-for hour, outdoor_temp in daily_temperatures:
-
-    current_mode = choose_temperature_mode(
-        outdoor_temp,
-        current_mode
-    )
-
-    print(
-        f"{hour:02d}:00 | "
-        f"Outdoor: {outdoor_temp:2d}°F | "
-        f"Profile: {current_mode.upper()}"
-    )
+simulate_schedule("WEEKDAY SCHEDULE", weekday)
+simulate_schedule("WEEKEND SCHEDULE", weekend)
