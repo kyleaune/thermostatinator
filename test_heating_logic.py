@@ -30,11 +30,17 @@ def test_missing_temperature():
 
 def test_comfort_profiles():
 
+    # Home
     assert choose_comfort_profile(40, "home", "cold") == "Home"
-    assert choose_comfort_profile(35, "home", "normal") == "Home Cold"
+    assert choose_comfort_profile(35, "home", "normal") == "PS Home"
 
+    # Away
     assert choose_comfort_profile(40, "away", "cold") == "Away"
-    assert choose_comfort_profile(35, "sleep", "normal") == "Sleep Cold"
+    assert choose_comfort_profile(35, "away", "normal") == "PS Away"
+
+    # Sleep
+    assert choose_comfort_profile(40, "sleep", "cold") == "Sleep"
+    assert choose_comfort_profile(35, "sleep", "normal") == "PS Sleep"
 
 
 if __name__ == "__main__":

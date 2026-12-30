@@ -9,15 +9,15 @@ NORMAL_THRESHOLD = 37
 COMFORT_PROFILES = {
     "home": {
         "normal": "Home",
-        "cold": "Home Cold",
+        "cold": "PS Home",
     },
     "away": {
         "normal": "Away",
-        "cold": "Away Cold",
+        "cold": "PS Away",
     },
     "sleep": {
         "normal": "Sleep",
-        "cold": "Sleep Cold",
+        "cold": "PS Sleep",
     },
 }
 
